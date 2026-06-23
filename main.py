@@ -3,6 +3,18 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
+print("User prompt: ")
+user = input()
+print("System prompt: ")
+system = input()
+
+print("Model seçimi yapınız: ")
+model = input()
+if model == "pro":
+    model = "deepseek-v4-pro"
+else:
+    model = "deepseek-v4-flash"
+
 URL = "https://api.deepseek.com/chat/completions"
 head_params = {
     "Authorization": f"Bearer {os.environ.get('DEEPSEEK_API_KEY')}",
@@ -10,10 +22,10 @@ head_params = {
 
 }
 json_params = {
-    "model": "deepseek-v4-pro",
+    "model": model,
     "messages": [
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Merhaba, bugün nasılsın?"},
+        {"role": "system", "content": system},
+        {"role": "user", "content": user},
     ],
     "thinking": {"type": "enabled"},
     "reasoning_effort": "high",
