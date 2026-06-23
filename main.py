@@ -3,17 +3,15 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-print("User prompt: ")
-user = input()
-print("System prompt: ")
-system = input()
+system = input("System prompt: ")
+user = input("User prompt: ")
 
-print("Model seçimi yapınız: ")
-model = input()
-if model == "pro":
-    model = "deepseek-v4-pro"
-else:
-    model = "deepseek-v4-flash"
+# print("Model seçimi yapınız: ")
+# model = input()
+# if model == "pro":
+#     model = "deepseek-v4-pro"
+# else:
+#     model = "deepseek-v4-flash"
 
 URL = "https://api.deepseek.com/chat/completions"
 head_params = {
