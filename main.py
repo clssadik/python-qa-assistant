@@ -1,20 +1,28 @@
-# Please install OpenAI SDK first: `pip3 install openai`
+import requests
 import os
-from openai import OpenAI
+from dotenv import load_dotenv
+load_dotenv()
 
-client = OpenAI(
-    api_key=os.environ.get('DEEPSEEK_API_KEY'),
-    base_url="https://api.deepseek.com")
+URL = "https://api.deepseek.com/chat/completions"
+head_params = {
+    "Authorization": f"Bearer {os.environ.get('DEEPSEEK_API_KEY')}",
+    "Content-Type": "application/json",
 
-response = client.chat.completions.create(
-    model="deepseek-v4-pro",
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant"},
-        {"role": "user", "content": "Hello"},
+}
+json_params = {
+    "model": "deepseek-v4-pro",
+    "messages": [
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Merhaba, bugün nasılsın?"},
     ],
-    stream=False,
-    reasoning_effort="high",
-    extra_body={"thinking": {"type": "enabled"}}
-)
+    "thinking": {"type": "enabled"},
+    "reasoning_effort": "high",
+    "temperature": 0.7,
+    "top_p": 1,
+    "max_tokens": 1024,
+    "stream": False,
+}
 
-print(response.choices[0].message.content)
+
+response = requests.post(URL,headers=head_params,json=json_params)
+print(response.json())
